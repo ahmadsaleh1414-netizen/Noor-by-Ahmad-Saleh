@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOOR BY AHMAD SALEH</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f7f3;
+  font-family: Arial, sans-serif;
+  color: #173c30;
+}
+
+header {
+  background: #075b43;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+.container {
+  padding: 18px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px #00000012;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #075b43;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+button {
+  flex: 1;
+  padding: 12px 5px;
+  background: #075b43;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+button.active {
+  background: #c69b45;
+  color: #172d23;
+}
+
+.arabic {
+  font-size: 27px;
+  line-height: 2;
+  text-align: right;
+  direction: rtl;
+  color: #075b43;
+}
+
+.translation {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>NOOR BY AHMAD SALEH</h1>
+  <p>Your companion for Quran reading</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Select Surah</h3>
+
+    <select id="surah">
+      <option value="1">1. Al-Fatihah</option>
+      <option value="2">2. Al-Baqarah</option>
+      <option value="3">3. Aal-Imran</option>
+      <option value="4">4. An-Nisa</option>
+      <option value="5">5. Al-Ma'idah</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h3>Choose Reading Language</h3>
+
+    <div class="buttons">
+      <button onclick="setMode('arabic')" id="arabicBtn">
+        Arabic
+      </button>
+
+      <button onclick="setMode('english')" id="englishBtn">
+        English
+      </button>
+
+      <button onclick="setMode('both')" id="bothBtn" class="active">
+        Both
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 id="surahTitle">Surah Al-Fatihah</h3>
+
+    <div id="arabicText" class="arabic">
+      بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      <br>
+      الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+      <br>
+      الرَّحْمَٰنِ الرَّحِيمِ
+      <br>
+      مَالِكِ يَوْمِ الدِّينِ
+      <br>
+      إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ
+      <br>
+      اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ
+      <br>
+      صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ
+      غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ
+      وَلَا الضَّالِّينَ
+    </div>
+
+    <hr>
+
+    <div id="englishText" class="translation">
+      In the name of Allah, the Most
+      Compassionate, the Most Merciful.
+      <br><br>
+      All praise is for Allah, Lord of all worlds.
+      <br><br>
+      The Most Compassionate, the Most Merciful.
+      <br><br>
+      Master of the Day of Judgment.
+      <br><br>
+      You alone we worship, and You alone
+      we ask for help.
+      <br><br>
+      Guide us along the Straight Path.
+      <br><br>
+      The Path of those You have blessed,
+      not those You are displeased with,
+      or those who are astray.
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h3>Offline Reading</h3>
+    <p>
+      This initial demonstration works without
+      an internet connection once saved locally.
+      The complete Quran database and offline
+      functionality will be added in the next stage.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  NOOR BY AHMAD SALEH
+  <br>
+  © 2026
+</footer>
+
+<script>
+let mode = "both";
+
+function setMode(selected) {
+  mode = selected;
+
+  document.getElementById("arabicText").style.display =
+    selected === "english" ? "none" : "block";
+
+  document.getElementById("englishText").style.display =
+    selected === "arabic" ? "none" : "block";
+
+  document.querySelectorAll(".buttons button")
+    .forEach(button => button.classList.remove("active"));
+
+  document.getElementById(selected + "Btn")
+    .classList.add("active");
+}
+
+document.getElementById("surah").addEventListener(
+  "change",
+  function() {
+    if (this.value !== "1") {
+      alert("The complete Quran database will be added in the next development stage. Al-Fatihah is currently available.");
+      this.value = "1";
+    }
+  }
+);
+</script>
+
+</body>
+</html>
