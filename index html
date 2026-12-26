@@ -2,13 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOOR BY AHMAD SALEH</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -21,78 +19,80 @@ header {
   background: #075b43;
   color: white;
   text-align: center;
-  padding: 25px 12px;
+  padding: 25px 10px;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 25px;
-}
-
-header p {
-  margin-bottom: 0;
-}
+header h1 { font-size: 23px; }
 
 .container {
-  padding: 18px;
   max-width: 650px;
   margin: auto;
+  padding: 15px;
 }
 
 .card {
   background: white;
   padding: 18px;
   border-radius: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   box-shadow: 0 2px 8px #00000012;
 }
 
-select {
+select, button {
   width: 100%;
   padding: 12px;
-  border: 1px solid #075b43;
-  border-radius: 8px;
-  font-size: 16px;
+  margin: 5px 0;
+  border-radius: 7px;
+  font-size: 15px;
 }
 
-.buttons {
-  display: flex;
-  gap: 8px;
-  margin-top: 15px;
+select {
+  border: 1px solid #075b43;
+  background: white;
 }
 
 button {
-  flex: 1;
-  padding: 12px 5px;
   background: #075b43;
   color: white;
   border: none;
-  border-radius: 7px;
-  font-size: 14px;
 }
 
 button.active {
   background: #c69b45;
-  color: #172d23;
+  color: #173c30;
+}
+
+.buttons {
+  display: flex;
+  gap: 6px;
 }
 
 .arabic {
-  font-size: 27px;
-  line-height: 2;
-  text-align: right;
   direction: rtl;
+  text-align: right;
+  font-size: 26px;
+  line-height: 2.2;
   color: #075b43;
 }
 
 .translation {
   font-size: 16px;
-  line-height: 1.8;
+  line-height: 1.9;
+}
+
+.ayah {
+  border-bottom: 1px solid #eee;
+  padding: 12px 0;
+}
+
+.number {
+  color: #b58b38;
+  font-weight: bold;
 }
 
 footer {
   text-align: center;
   padding: 20px;
-  color: #777;
 }
 </style>
 </head>
@@ -100,133 +100,270 @@ footer {
 <body>
 
 <header>
-  <h1>NOOR BY AHMAD SALEH</h1>
-  <p>Your companion for Quran reading</p>
+<h1>NOOR BY AHMAD SALEH</h1>
+<p>Your Companion for Quran Reading</p>
 </header>
 
 <div class="container">
 
-  <div class="card">
-    <h3>Select Surah</h3>
+<div class="card">
+<h3>Select Surah</h3>
+<select id="surah"></select>
+<button onclick="loadSurah()">Open Surah</button>
+</div>
 
-    <select id="surah">
-      <option value="1">1. Al-Fatihah</option>
-      <option value="2">2. Al-Baqarah</option>
-      <option value="3">3. Aal-Imran</option>
-      <option value="4">4. An-Nisa</option>
-      <option value="5">5. Al-Ma'idah</option>
-    </select>
-  </div>
+<div class="card">
+<h3>Reading Language</h3>
 
-  <div class="card">
-    <h3>Choose Reading Language</h3>
+<div class="buttons">
+<button id="arabicBtn" onclick="setMode('arabic')">Arabic</button>
+<button id="englishBtn" onclick="setMode('english')">English</button>
+<button id="bothBtn" class="active"
+onclick="setMode('both')">Both</button>
+</div>
+</div>
 
-    <div class="buttons">
-      <button onclick="setMode('arabic')" id="arabicBtn">
-        Arabic
-      </button>
+<div class="card">
+<h3>Quran Recitation</h3>
 
-      <button onclick="setMode('english')" id="englishBtn">
-        English
-      </button>
+<select id="reciter">
+<option value="ar.alafasy">Mishary Alafasy</option>
+<option value="ar.abdurrahmaansudais">Abdurrahman Al-Sudais</option>
+<option value="ar.husary">Mahmoud Khalil Al-Husary</option>
+<option value="ar.minshawi">Mohamed Siddiq Al-Minshawi</option>
+</select>
 
-      <button onclick="setMode('both')" id="bothBtn" class="active">
-        Both
-      </button>
-    </div>
-  </div>
+<button onclick="playAudio()">Play Recitation</button>
+<button onclick="pauseAudio()">Pause</button>
 
-  <div class="card">
-    <h3 id="surahTitle">Surah Al-Fatihah</h3>
+<audio id="player" controls style="width:100%"></audio>
 
-    <div id="arabicText" class="arabic">
-      بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-      <br>
-      الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
-      <br>
-      الرَّحْمَٰنِ الرَّحِيمِ
-      <br>
-      مَالِكِ يَوْمِ الدِّينِ
-      <br>
-      إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ
-      <br>
-      اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ
-      <br>
-      صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ
-      غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ
-      وَلَا الضَّالِّينَ
-    </div>
+<p id="audioStatus">Choose a Surah to begin.</p>
+</div>
 
-    <hr>
+<div class="card">
+<h3 id="surahTitle">Surah Al-Fatihah</h3>
+<div id="quranText">Loading Quran...</div>
+</div>
 
-    <div id="englishText" class="translation">
-      In the name of Allah, the Most
-      Compassionate, the Most Merciful.
-      <br><br>
-      All praise is for Allah, Lord of all worlds.
-      <br><br>
-      The Most Compassionate, the Most Merciful.
-      <br><br>
-      Master of the Day of Judgment.
-      <br><br>
-      You alone we worship, and You alone
-      we ask for help.
-      <br><br>
-      Guide us along the Straight Path.
-      <br><br>
-      The Path of those You have blessed,
-      not those You are displeased with,
-      or those who are astray.
-    </div>
-
-  </div>
-
-  <div class="card">
-    <h3>Offline Reading</h3>
-    <p>
-      This initial demonstration works without
-      an internet connection once saved locally.
-      The complete Quran database and offline
-      functionality will be added in the next stage.
-    </p>
-  </div>
+<div class="card">
+<h3>Offline Reading</h3>
+<p>
+Surahs opened successfully can be saved
+in your browser for later reading.
+</p>
+<p id="offlineStatus">No Surah saved yet.</p>
+</div>
 
 </div>
 
 <footer>
-  NOOR BY AHMAD SALEH
-  <br>
-  © 2026
+NOOR BY AHMAD SALEH<br>
+© 2026
 </footer>
 
 <script>
+
+const names = [
+"Al-Fatihah","Al-Baqarah","Aal-Imran","An-Nisa",
+"Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal",
+"At-Tawbah","Yunus","Hud","Yusuf","Ar-Ra'd",
+"Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf",
+"Maryam","Ta-Ha","Al-Anbiya","Al-Hajj",
+"Al-Mu'minun","An-Nur","Al-Furqan","Ash-Shu'ara",
+"An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum",
+"Luqman","As-Sajdah","Al-Ahzab","Saba",
+"Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar",
+"Ghafir","Fussilat","Ash-Shura","Az-Zukhruf",
+"Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad",
+"Al-Fath","Al-Hujurat","Qaf","Adh-Dhariyat",
+"At-Tur","An-Najm","Al-Qamar","Ar-Rahman",
+"Al-Waqi'ah","Al-Hadid","Al-Mujadilah",
+"Al-Hashr","Al-Mumtahanah","As-Saff",
+"Al-Jumu'ah","Al-Munafiqun","At-Taghabun",
+"At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam",
+"Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn",
+"Al-Muzzammil","Al-Muddaththir","Al-Qiyamah",
+"Al-Insan","Al-Mursalat","An-Naba",
+"An-Nazi'at","Abasa","At-Takwir","Al-Infitar",
+"Al-Mutaffifin","Al-Inshiqaq","Al-Buruj",
+"At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr",
+"Al-Balad","Ash-Shams","Al-Layl","Ad-Duha",
+"Ash-Sharh","At-Tin","Al-Alaq","Al-Qadr",
+"Al-Bayyinah","Az-Zalzalah","Al-Adiyat",
+"Al-Qari'ah","At-Takathur","Al-Asr",
+"Al-Humazah","Al-Fil","Quraysh","Al-Ma'un",
+"Al-Kawthar","Al-Kafirun","An-Nasr",
+"Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"
+];
+
+const selector = document.getElementById("surah");
+
+names.forEach((name,index) => {
+let option = document.createElement("option");
+option.value = index + 1;
+option.textContent = (index + 1) + ". " + name;
+selector.appendChild(option);
+});
+
 let mode = "both";
+let currentAyahs = [];
+let currentAudio = [];
+let audioIndex = 0;
 
-function setMode(selected) {
-  mode = selected;
+function setMode(value) {
+mode = value;
 
-  document.getElementById("arabicText").style.display =
-    selected === "english" ? "none" : "block";
+["arabic","english","both"].forEach(item => {
+document.getElementById(item+"Btn")
+.classList.toggle("active", item === value);
+});
 
-  document.getElementById("englishText").style.display =
-    selected === "arabic" ? "none" : "block";
-
-  document.querySelectorAll(".buttons button")
-    .forEach(button => button.classList.remove("active"));
-
-  document.getElementById(selected + "Btn")
-    .classList.add("active");
+displayAyahs();
 }
 
-document.getElementById("surah").addEventListener(
-  "change",
-  function() {
-    if (this.value !== "1") {
-      alert("The complete Quran database will be added in the next development stage. Al-Fatihah is currently available.");
-      this.value = "1";
-    }
-  }
+function displayAyahs() {
+let output = "";
+
+currentAyahs.forEach((ayah,index) => {
+output += `<div class="ayah">`;
+
+if(mode !== "english") {
+output += `<div class="arabic">${ayah.arabic}
+<span class="number">۞ ${ayah.number}</span></div>`;
+}
+
+if(mode !== "arabic") {
+output += `<div class="translation">${ayah.english}</div>`;
+}
+
+output += `</div>`;
+});
+
+document.getElementById("quranText").innerHTML =
+output || "Select a Surah to begin.";
+}
+
+async function loadSurah() {
+
+const number = selector.value;
+
+document.getElementById("surahTitle").textContent =
+"Surah " + names[number-1];
+
+document.getElementById("quranText").textContent =
+"Loading Surah...";
+
+try {
+
+const cached = localStorage.getItem("surah_" + number);
+
+if(cached) {
+currentAyahs = JSON.parse(cached);
+displayAyahs();
+document.getElementById("offlineStatus").textContent =
+"Surah available in saved browser data.";
+return;
+}
+
+const responses = await Promise.all([
+fetch(`https://api.alquran.cloud/v1/surah/${number}/quran-uthmani`),
+fetch(`https://api.alquran.cloud/v1/surah/${number}/en.sahih`)
+]);
+
+if(!responses[0].ok || !responses[1].ok)
+throw new Error("Unable to load Quran.");
+
+const arabicData = await responses[0].json();
+const englishData = await responses[1].json();
+
+currentAyahs = arabicData.data.ayahs.map((a,i) => ({
+arabic: a.text,
+english: englishData.data.ayahs[i].text,
+number: a.numberInSurah
+}));
+
+try {
+localStorage.setItem("surah_" + number,
+JSON.stringify(currentAyahs));
+} catch(e) {}
+
+displayAyahs();
+
+document.getElementById("offlineStatus").textContent =
+"Surah loaded. Saved where browser storage permits.";
+
+} catch(error) {
+
+document.getElementById("quranText").textContent =
+"Unable to load. Please check your internet connection.";
+
+}
+
+}
+
+async function playAudio() {
+
+try {
+
+const number = selector.value;
+const reciter = document.getElementById("reciter").value;
+
+document.getElementById("audioStatus").textContent =
+"Loading recitation...";
+
+const response = await fetch(
+`https://api.alquran.cloud/v1/surah/${number}/${reciter}`
 );
+
+if(!response.ok) throw new Error();
+
+const data = await response.json();
+
+currentAudio = data.data.ayahs;
+audioIndex = 0;
+
+playNext();
+
+} catch(error) {
+
+document.getElementById("audioStatus").textContent =
+"Audio unavailable. Check your internet connection.";
+
+}
+
+}
+
+function playNext() {
+
+if(audioIndex >= currentAudio.length) {
+document.getElementById("audioStatus").textContent =
+"Recitation completed.";
+return;
+}
+
+const player = document.getElementById("player");
+
+player.src = currentAudio[audioIndex].audio;
+
+player.play();
+
+document.getElementById("audioStatus").textContent =
+"Playing Ayah " + (audioIndex+1);
+
+player.onended = () => {
+audioIndex++;
+playNext();
+};
+
+}
+
+function pauseAudio() {
+document.getElementById("player").pause();
+}
+
+loadSurah();
+
 </script>
 
 </body>
